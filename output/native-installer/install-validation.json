@@ -2,9 +2,9 @@
   "schema_version": 1,
   "scope": "Per-user install, private Native GUI simulator, regular Demo entry, uninstall, selected persistent-setting isolation. No equipment operation.",
   "physical_device_io": false,
-  "started_utc": "2026-11-06T08:34:25.6522041Z",
-  "run_id": "63ae40929458484fb6d72df23a359c00",
-  "setup_sha256": "3b39836d4feec77d83559b3d562f0ebcf28f6ea5481a113b76fa0b9164670fad",
+  "started_utc": "2026-12-10T13:10:56.5259455Z",
+  "run_id": "2d6995f52e0141469fdd224f7198826a",
+  "setup_sha256": "a8d7a10bbd7e4baf85315b03069cef78ff3dcf80df0ef0a63a482272e3a9c0a7",
   "install_directory": "D:\\a\\_temp\\PY_SPF_검증_🔬",
   "use_installer_default_directory": false,
   "output_directory": "D:\\a\\PY_SPF\\PY_SPF\\packaging\\windows\\dist\\install-validation",
@@ -27,7 +27,7 @@
     "before": {
       "machine_environment_including_path": {
         "available": true,
-        "sha256": "7b5f8b442d927cc39cbfbebec3869d4d2fbf9b538b030fe569cd8ad279106491",
+        "sha256": "721ff22767ab7971cc30ef6dd85b412dac8185fb7b28cb39823843d75e3a87ab",
         "records": 76
       },
       "user_environment_including_path": {
@@ -42,8 +42,8 @@
       },
       "associations": {
         "available": true,
-        "sha256": "08c5fef7730acc4329d1556ee0968678114e655424c233449318acd2baa5254f",
-        "records": 268
+        "sha256": "90ccd64dd9bc863c1c74452fbdd9e170bbb62bce4f1d936640535b42036ad547",
+        "records": 276
       },
       "existing_python_selected_files": {
         "available": true,
@@ -58,7 +58,7 @@
       },
       "adapter_configuration": {
         "available": true,
-        "sha256": "c03831f28056eb848aeb27f40a70ed665a04a871b8360eda513753c0ee61e01f",
+        "sha256": "f7fa13a2fdec92f1db9de733012b590750826bb7f46ab74ddd3bfa57509fa69e",
         "records": 8
       },
       "adapter_bindings": {
@@ -68,12 +68,12 @@
       },
       "persistent_ip_interfaces": {
         "available": true,
-        "sha256": "517fc3982bee3abc14eddcf4fb08c24ec1c8a489d437365cee0fe8106666d0c2",
+        "sha256": "4cc53d86a9dffdf7e4070dd6bfa46f928a1f400997ef682e390f65e2f3e121d0",
         "records": 10
       },
       "persistent_ip_addresses": {
         "available": true,
-        "sha256": "918ed613d486b45c7e6287b21539da8f24c8916dc5c88553c2623d3f66b23210",
+        "sha256": "6f323586d3f546d4cfc0df3afb648497a8483fa4fd0cabf2d7160d5dbb139f84",
         "records": 1
       },
       "persistent_routes": {
@@ -93,15 +93,15 @@
       },
       "firewall_rule_settings": {
         "available": true,
-        "sha256": "ff08d10cc636e730c8e3522107b9e6560e1bbfe7a9dc486712031d647a70a704",
-        "records": 314,
+        "sha256": "da5cde50492b6652eeffffb4f7c0fa242d5228c2fa510405906717c695c8c345",
+        "records": 316,
         "probe_method": "NetSecurity"
       }
     },
     "after_install": {
       "machine_environment_including_path": {
         "available": true,
-        "sha256": "7b5f8b442d927cc39cbfbebec3869d4d2fbf9b538b030fe569cd8ad279106491",
+        "sha256": "721ff22767ab7971cc30ef6dd85b412dac8185fb7b28cb39823843d75e3a87ab",
         "records": 76
       },
       "user_environment_including_path": {
@@ -116,8 +116,8 @@
       },
       "associations": {
         "available": true,
-        "sha256": "08c5fef7730acc4329d1556ee0968678114e655424c233449318acd2baa5254f",
-        "records": 268
+        "sha256": "90ccd64dd9bc863c1c74452fbdd9e170bbb62bce4f1d936640535b42036ad547",
+        "records": 276
       },
       "existing_python_selected_files": {
         "available": true,
@@ -132,7 +132,7 @@
       },
       "adapter_configuration": {
         "available": true,
-        "sha256": "c03831f28056eb848aeb27f40a70ed665a04a871b8360eda513753c0ee61e01f",
+        "sha256": "f7fa13a2fdec92f1db9de733012b590750826bb7f46ab74ddd3bfa57509fa69e",
         "records": 8
       },
       "adapter_bindings": {
@@ -142,12 +142,12 @@
       },
       "persistent_ip_interfaces": {
         "available": true,
-        "sha256": "517fc3982bee3abc14eddcf4fb08c24ec1c8a489d437365cee0fe8106666d0c2",
+        "sha256": "4cc53d86a9dffdf7e4070dd6bfa46f928a1f400997ef682e390f65e2f3e121d0",
         "records": 10
       },
       "persistent_ip_addresses": {
         "available": true,
-        "sha256": "918ed613d486b45c7e6287b21539da8f24c8916dc5c88553c2623d3f66b23210",
+        "sha256": "6f323586d3f546d4cfc0df3afb648497a8483fa4fd0cabf2d7160d5dbb139f84",
         "records": 1
       },
       "persistent_routes": {
@@ -167,15 +167,15 @@
       },
       "firewall_rule_settings": {
         "available": true,
-        "sha256": "ff08d10cc636e730c8e3522107b9e6560e1bbfe7a9dc486712031d647a70a704",
-        "records": 314,
+        "sha256": "da5cde50492b6652eeffffb4f7c0fa242d5228c2fa510405906717c695c8c345",
+        "records": 316,
         "probe_method": "NetSecurity"
       }
     },
     "after_uninstall": {
       "machine_environment_including_path": {
         "available": true,
-        "sha256": "7b5f8b442d927cc39cbfbebec3869d4d2fbf9b538b030fe569cd8ad279106491",
+        "sha256": "721ff22767ab7971cc30ef6dd85b412dac8185fb7b28cb39823843d75e3a87ab",
         "records": 76
       },
       "user_environment_including_path": {
@@ -190,8 +190,8 @@
       },
       "associations": {
         "available": true,
-        "sha256": "08c5fef7730acc4329d1556ee0968678114e655424c233449318acd2baa5254f",
-        "records": 268
+        "sha256": "90ccd64dd9bc863c1c74452fbdd9e170bbb62bce4f1d936640535b42036ad547",
+        "records": 276
       },
       "existing_python_selected_files": {
         "available": true,
@@ -206,7 +206,7 @@
       },
       "adapter_configuration": {
         "available": true,
-        "sha256": "c03831f28056eb848aeb27f40a70ed665a04a871b8360eda513753c0ee61e01f",
+        "sha256": "f7fa13a2fdec92f1db9de733012b590750826bb7f46ab74ddd3bfa57509fa69e",
         "records": 8
       },
       "adapter_bindings": {
@@ -216,12 +216,12 @@
       },
       "persistent_ip_interfaces": {
         "available": true,
-        "sha256": "517fc3982bee3abc14eddcf4fb08c24ec1c8a489d437365cee0fe8106666d0c2",
+        "sha256": "4cc53d86a9dffdf7e4070dd6bfa46f928a1f400997ef682e390f65e2f3e121d0",
         "records": 10
       },
       "persistent_ip_addresses": {
         "available": true,
-        "sha256": "918ed613d486b45c7e6287b21539da8f24c8916dc5c88553c2623d3f66b23210",
+        "sha256": "6f323586d3f546d4cfc0df3afb648497a8483fa4fd0cabf2d7160d5dbb139f84",
         "records": 1
       },
       "persistent_routes": {
@@ -241,161 +241,161 @@
       },
       "firewall_rule_settings": {
         "available": true,
-        "sha256": "ff08d10cc636e730c8e3522107b9e6560e1bbfe7a9dc486712031d647a70a704",
-        "records": 314,
+        "sha256": "da5cde50492b6652eeffffb4f7c0fa242d5228c2fa510405906717c695c8c345",
+        "records": 316,
         "probe_method": "NetSecurity"
       }
     }
   },
   "install": {
-    "pid": 3996,
+    "pid": 5196,
     "exit_code": 0,
     "timed_out": false,
-    "elapsed_seconds": 1.711
+    "elapsed_seconds": 1.613
   },
   "manifest": {
-    "sha256": "53a23e41a04d40184da40b846b498c2946bb5a45a00821d7387e8819519268f6",
+    "sha256": "dcc114e72f5664edc128c14eba2aeb0a5d25704ee800c945049827345eec6a73",
     "payload_files_verified": 57,
-    "source_commit": "9375397184d5940f48323c0ed336fd1d12625806"
+    "source_commit": "c9a0255edee4aa9056c797528ed1419cc13972df"
   },
   "native_self_test": {
-    "pid": 4620,
+    "pid": 7552,
     "exit_code": 0,
     "timed_out": false,
-    "elapsed_seconds": 4.259
+    "elapsed_seconds": 4.214
   },
   "normal_demo": {
-    "pid": 5408,
-    "started_utc": "2026-11-06T08:34:54.2252737Z",
+    "pid": 3716,
+    "started_utc": "2026-12-10T13:11:17.6800513Z",
     "ready": true,
     "windows": [
       {
-        "Handle": 524990,
-        "ProcessId": 5408,
+        "Handle": 459426,
+        "ProcessId": 3716,
         "Visible": true,
         "Title": "Spitfire [DEMO - CONNECTED]"
       },
       {
-        "Handle": 459468,
-        "ProcessId": 5408,
+        "Handle": 459424,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "TCP Server Console"
       },
       {
-        "Handle": 983474,
-        "ProcessId": 5408,
+        "Handle": 459432,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Programmer"
       },
       {
-        "Handle": 393664,
-        "ProcessId": 5408,
+        "Handle": 393898,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Empower Service"
       },
       {
-        "Handle": 459482,
-        "ProcessId": 5408,
+        "Handle": 2818736,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Help"
       },
       {
-        "Handle": 655826,
-        "ProcessId": 5408,
+        "Handle": 786716,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Active Faults"
       },
       {
-        "Handle": 852692,
-        "ProcessId": 5408,
+        "Handle": 852674,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Temperature Control"
       },
       {
-        "Handle": 983476,
-        "ProcessId": 5408,
+        "Handle": 918208,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Empower Setup"
       },
       {
-        "Handle": 524992,
-        "ProcessId": 5408,
+        "Handle": 524964,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Timing and High Voltage"
       },
       {
-        "Handle": 589922,
-        "ProcessId": 5408,
+        "Handle": 1245272,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Compressor"
       },
       {
-        "Handle": 262890,
-        "ProcessId": 5408,
+        "Handle": 262860,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Standard Input/Output"
       },
       {
-        "Handle": 458808,
-        "ProcessId": 5408,
+        "Handle": 328372,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": ""
       },
       {
-        "Handle": 328406,
-        "ProcessId": 5408,
+        "Handle": 328388,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": ""
       },
       {
-        "Handle": 327966,
-        "ProcessId": 5408,
+        "Handle": 262854,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": ""
       },
       {
-        "Handle": 328412,
-        "ProcessId": 5408,
+        "Handle": 655796,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Focus Finder"
       },
       {
-        "Handle": 328386,
-        "ProcessId": 5408,
+        "Handle": 524484,
+        "ProcessId": 3716,
         "Visible": true,
         "Title": "PY_SPF.exe"
       },
       {
-        "Handle": 327968,
-        "ProcessId": 5408,
+        "Handle": 983102,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "LWTCPJSOCKWNDYCLASS"
       },
       {
-        "Handle": 524996,
-        "ProcessId": 5408,
+        "Handle": 459454,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "MSCTFIME UI"
       },
       {
-        "Handle": 393950,
-        "ProcessId": 5408,
+        "Handle": 459474,
+        "ProcessId": 3716,
         "Visible": false,
         "Title": "Default IME"
       }
     ],
     "matching_windows": 1,
     "heartbeat": {
-      "pid": 5408,
-      "utc": "2026-11-06T08:34:56.8780000Z",
-      "sampled_utc": "2026-11-06T08:34:56.5920000Z",
-      "written_age_seconds": 0.0472732,
-      "sampled_age_seconds": 0.3332732,
+      "pid": 3716,
+      "utc": "2026-12-10T13:11:20.2970000Z",
+      "sampled_utc": "2026-12-10T13:11:20.0290000Z",
+      "written_age_seconds": 0.0643068,
+      "sampled_age_seconds": 0.3323068,
       "connected": true,
       "gui_ready": true,
       "running": true,
       "closed": false,
-      "main_loop_progress_age_seconds": 0.0021914000000151646
+      "main_loop_progress_age_seconds": 0.011122899999918445
     },
     "visible_demo_window": true,
     "gui_ready": true,
@@ -405,10 +405,10 @@
     "timed_out": false
   },
   "uninstall": {
-    "pid": 5428,
+    "pid": 1116,
     "exit_code": 0,
     "timed_out": false,
-    "elapsed_seconds": 0.293,
+    "elapsed_seconds": 0.233,
     "remaining_payload_files": [],
     "payload_files_checked": 57
   },
@@ -418,7 +418,7 @@
     "preexisting_files_unchanged": true,
     "new_session_files_retained": true,
     "sentinel_retained": true,
-    "sentinel_sha256": "ea8a7c40eddc54e3805191530d162aa6853390eb3341dd7c95123dba4fc0523b",
+    "sentinel_sha256": "67a72e1c81803200879c83644d373b2cddc26e5c14fb295172fc55e3fe7db994",
     "default_known_folder_used": true
   },
   "checks": [
@@ -777,5 +777,5 @@
     "raising_sitecustomize_on_pythonpath": true,
     "persistent_environment_modified": false
   },
-  "completed_utc": "2026-11-06T08:34:57.8500357Z"
+  "completed_utc": "2026-12-10T13:11:21.2422059Z"
 }

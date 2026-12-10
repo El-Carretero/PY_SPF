@@ -1,8 +1,8 @@
 # Tested Native PY_SPF 1.3 Windows x86 package
 
-Source: [9375397184d5940f48323c0ed336fd1d12625806](https://github.com/El-Carretero/PY_SPF/tree/9375397184d5940f48323c0ed336fd1d12625806).
+Source: [c9a0255edee4aa9056c797528ed1419cc13972df](https://github.com/El-Carretero/PY_SPF/tree/c9a0255edee4aa9056c797528ed1419cc13972df).
 
-Build and validation: [workflow run](https://github.com/El-Carretero/PY_SPF/actions/runs/42188451983).
+Build and validation: [workflow run](https://github.com/El-Carretero/PY_SPF/actions/runs/48553151380).
 
 - [Installer](PY_SPF_1.3_Setup_x86.exe)
 - [Portable onedir ZIP](PY_SPF_1.3_win32_portable.zip)
