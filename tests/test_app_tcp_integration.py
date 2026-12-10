@@ -28,3 +28,25 @@ def test_status_server_updates_connection_and_receive_controls():
         assert view.read("server", 4) == "-- Client disconnected --\n"
     finally:
         app.stop()
+
+
+def test_status_listener_defaults_and_explicit_clients():
+    from spitfire.__main__ import arguments
+    from spitfire.tcp import TCPBridge
+
+    assert arguments([]).tcp_host == "127.0.0.1"
+    bridge = TCPBridge({})
+    try:
+        host, _ = bridge.start(port=0)
+        assert host == "127.0.0.1"
+        assert bridge._permitted_peer("127.0.0.1")
+        assert not bridge._permitted_peer("192.0.2.1")
+    finally:
+        bridge.stop()
+    opts = arguments(["--tcp-allow-client", "192.0.2.0/28"])
+    try:
+        bridge.start(port=0, allowed_clients=opts.tcp_allow_client)
+        assert bridge._permitted_peer("192.0.2.1")
+        assert not bridge._permitted_peer("192.0.2.16")
+    finally:
+        bridge.stop()
