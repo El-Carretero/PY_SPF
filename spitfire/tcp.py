@@ -6,6 +6,7 @@ _InitServer 0x405f08 and _Write_to_TCP_Server 0x40668c.
 """
 from __future__ import annotations
 
+import ipaddress
 import select
 import socket
 import struct
@@ -76,6 +77,7 @@ class TCPBridge:
         self._client: socket.socket | None = None
         self._peer: tuple[str, int] | None = None
         self._address: tuple[str, int] | None = None
+        self._allowed_clients = ()
         self._lock = threading.RLock()
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
@@ -138,12 +140,13 @@ class TCPBridge:
     def peer(self) -> tuple[str, int] | None:
         return self._peer
 
-    def start(self, host: str = '0.0.0.0', port: int = DEFAULT_TCP_PORT) -> tuple[str, int]:
+    def start(self, host: str = '127.0.0.1', port: int = DEFAULT_TCP_PORT, *, allowed_clients=()) -> tuple[str, int]:
         """Open the listener. Port=0 selects an ephemeral port for local tests."""
         with self._lock:
             if self._listener is not None:
                 assert self._address is not None
                 return self._address
+            self._allowed_clients = tuple(ipaddress.IPv4Network(net) for net in allowed_clients)
             listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             try:
                 listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -210,6 +213,10 @@ class TCPBridge:
         """Server-panel Transmit button: append exactly one LF and write."""
         return self._write((text + '\n').encode('latin1', errors='replace'))
 
+    def _permitted_peer(self, host: str) -> bool:
+        address = ipaddress.IPv4Address(host)
+        return address.is_loopback or any(address in network for network in self._allowed_clients)
+
     def _serve(self) -> None:
         while not self._stop.is_set():
             with self._lock:
@@ -230,7 +237,7 @@ class TCPBridge:
                 except OSError:
                     continue
                 with self._lock:
-                    refuse = self._client is not None
+                    refuse = self._client is not None or not self._permitted_peer(peer[0])
                     if not refuse:
                         self._client, self._peer = incoming, peer
                 if refuse:

@@ -32,3 +32,11 @@ Windows 10 **1903 이상** 또는 Windows 11에서 실행합니다. Python·pip�
 - [소스 실행·개발·시험](docs/source-development.md)
 - [이전 배포물과 분석 기록](Legacy/README.md)
 - [원본 NI 리소스와 타사 구성요소 출처](THIRD_PARTY_NOTICES.md)
+
+### 상태 조회와 Windows 배포 서명
+
+TCP 상태 조회의 기본 바인딩은 루프백이다. 현장 LAN에서 사용하려면 `--tcp-host`에 승인된 인터페이스 주소를, `--tcp-allow-client`에 허용할 클라이언트의 IPv4 주소 또는 CIDR을 명시한다. 여러 대는 옵션을 반복한다. 이 인터페이스는 장비 상태 조회용이며, `--tcp-port 0`으로 끌 수 있다.
+
+신뢰된 Windows 릴리스 빌드에서는 `packaging/windows/build.ps1`에 Inno 컴파일러 경로와 `-SigningThumbprint`를 전달한다. 빌드 계정의 개인 인증서 저장소에 코드 서명용 개인 키가 있어야 한다. 설치 파일을 서명하고 타임스탬프와 서명자를 확인한 뒤 최종 해시를 계산한다. 공개 PR 검증에는 서명 키를 제공하지 않는다.
+
+이 변경이 병합된 뒤 성공한 main 빌드에서 게시한 EXE와 ZIP은 GitHub 빌드 증명으로도 확인할 수 있다. `gh attestation verify <파일> --repo El-Carretero/PY_SPF --signer-workflow El-Carretero/PY_SPF/.github/workflows/native-windows-package.yml`을 사용한다.

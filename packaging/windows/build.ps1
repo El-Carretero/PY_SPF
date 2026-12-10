@@ -5,6 +5,7 @@ param(
     [string]$BuildDirectory,
     [string]$BuildEnvironment,
     [string]$InnoCompilerPath,
+    [ValidatePattern("^[a-fA-F0-9]{40}$")][string]$SigningThumbprint,
     [switch]$SkipDependencyInstall
 )
 
@@ -191,6 +192,14 @@ try {
         $InstallerDirectory = Join-Path $OutputDirectory "installer"
         New-Item -ItemType Directory -Force -Path $InstallerDirectory | Out-Null
         Invoke-Checked -File $Compiler -Arguments @("/DPayloadDir=$BundlePath", "/DAppVersion=1.3.0", "/DInstallerOutputDir=$InstallerDirectory", $InstallerScript)
+        if ($SigningThumbprint) {
+            $cert = Get-Item -LiteralPath "Cert:\CurrentUser\My\$SigningThumbprint" -ErrorAction Stop
+            $setup = Join-Path $InstallerDirectory "PY_SPF_1.3_Setup_x86.exe"
+            $signed = Set-AuthenticodeSignature -FilePath $setup -Certificate $cert -HashAlgorithm SHA256 -TimestampServer 'http://timestamp.digicert.com'
+            if ($signed.Status -ne 'Valid' -or !$signed.TimeStamperCertificate -or $signed.SignerCertificate.Thumbprint -ne $SigningThumbprint) {
+                throw "Installer signature or timestamp failed validation."
+            }
+        }
     }
     Write-Host "Native x86 bundle: $BundlePath"
     Write-Host "No application was launched; execution and installer tests are separate."

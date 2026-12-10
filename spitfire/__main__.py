@@ -10,6 +10,7 @@ import time
 
 
 def arguments(argv=None):
+    from ipaddress import IPv4Network
     from . import __version__
     p = argparse.ArgumentParser(description="PY_SPF 1.3 — original Spitfire GUI 1.6.0 reconstruction")
     p.add_argument("--version", action="version", version=f"PY_SPF 1.3 (package {__version__}; NI GUI 1.6.0)")
@@ -23,7 +24,9 @@ def arguments(argv=None):
     p.add_argument("--port", type=int, default=1024, help="instrument UDP port")
     p.add_argument("--local-port", type=int, default=1024, help="local UDP bind port")
     p.add_argument("--tcp-port", type=int, default=1001, help="local status server; 0 disables")
-    p.add_argument("--tcp-host", default="0.0.0.0", help="TCP status server interface (original: all interfaces)")
+    p.add_argument("--tcp-host", default="127.0.0.1", help="TCP status interface (default: loopback)")
+    p.add_argument("--tcp-allow-client", action="append", type=IPv4Network, default=[],
+                   help="additional IPv4 address or CIDR allowed to read status (repeatable)")
     p.add_argument("--config", type=Path, help="override original C:\\config.sp access settings path")
     p.add_argument("--data-dir", type=Path, default=Path.cwd(), help="datalog.csv destination")
     p.add_argument("--headless", action="store_true", help="run the controller with an in-memory view")
@@ -37,7 +40,8 @@ def make_controller(view, opts):
     return Controller(view, demo=opts.demo, host=opts.host, port=opts.port,
                       local_port=opts.local_port, config=opts.config,
                       data_dir=opts.data_dir, tcp_port=opts.tcp_port or None,
-                      tcp_host=opts.tcp_host, read_only=getattr(opts, "read_only", False))
+                      tcp_host=opts.tcp_host, tcp_allowed_clients=opts.tcp_allow_client,
+                      read_only=getattr(opts, "read_only", False))
 
 
 def make_diagnostics(controller, opts):

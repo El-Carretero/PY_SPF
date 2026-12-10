@@ -26,7 +26,7 @@ class Controller:
     def __init__(self, view, *, demo=False, host="10.19.70.13", port=1024,
                  local_port=1024, config=None, data_dir=None, tcp_port=1001,
                  tcp_host="127.0.0.1", clock=time.monotonic, read_only=False,
-                 min_request_interval=None):
+                 min_request_interval=None, tcp_allowed_clients=()):
         self.view = view
         self.clock = clock
         self._ack_clock = clock
@@ -48,6 +48,7 @@ class Controller:
         self.config = config
         self.data_dir = Path(data_dir or Path.cwd())
         self.tcp_port, self.tcp_host = tcp_port, tcp_host
+        self.tcp_allowed_clients = tcp_allowed_clients
         self.values = {}
         self.attributes = {}
         self.decoder = ResponseDecoder(read=self.read)
@@ -252,7 +253,7 @@ class Controller:
                 on_event=lambda k, v: self._pending_tcp_events.append((k, v)),
             )
             try:
-                self.tcp.start(self.tcp_host, self.tcp_port)
+                self.tcp.start(self.tcp_host, self.tcp_port, allowed_clients=self.tcp_allowed_clients)
             except OSError as exc:
                 self.log("TCP error", str(exc))
         self.connect()
